@@ -310,6 +310,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
 .pipe li span{font:500 11px/1 var(--mono);color:var(--accent-text)}
 .pipe li b{font:700 16px/1.1 var(--display);font-stretch:110%}
 .pipe li small{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
+.pipe.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pipe li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-8px;width:6px;height:6px;border-top:1.5px solid var(--ink-2);border-right:1.5px solid var(--ink-2);transform:translateY(-50%) rotate(45deg)}
 .travel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
 .travel svg{display:block;width:100%;height:auto}
@@ -565,6 +566,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
   .role{grid-template-columns:minmax(0,1fr);padding-left:38px}
   .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pipe li:not(:last-child)::after{display:none}
+  .pipe.three{grid-template-columns:minmax(0,1fr)}
   .domains{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
@@ -631,6 +633,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
     <nav class="nav" aria-label="Sections">
       <a href="#security">Security</a>
       <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
       <a href="#survey">Survey</a>
       <a href="#now">Now</a>
       <a href="#path">Path</a>
@@ -1013,6 +1016,119 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
               <a class="btn sm" href="https://github.com/UMGCCAPSTONE/AI_Inventory_Frontend" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
                 Frontend code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Projects on GitHub</p>
+        <h2 id="projects-title">Built, documented and tested</h2>
+        <p>Two networking projects from my 2021 Mohawk College diploma, rebuilt with full documentation, and five reference builds of the work above, written from scratch. Every repository uses fictional data only.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case t-infra">
+          <p class="tagline">Mohawk College · Network Systems · 2021</p>
+          <h3>Network design for an IT company</h3>
+          <p>A complete network for a fictional multi-floor office and branch: IP address plan, VLANs, redundant core switches, firewall, a site-to-site VPN and wireless. The device configs are generated from one design file and checked automatically.</p>
+          <p class="trail">Requirements → IP plan → configs → tests</p>
+          <div class="tags"><span class="tag">Cisco IOS</span><span class="tag">VLANs</span><span class="tag">OSPF</span><span class="tag">HSRP</span><span class="tag">IPsec VPN</span><span class="tag">Python</span></div>
+          <div class="actions">
+            <a class="btn sm" href="https://github.com/arththakkar186/network-design-it-company" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              View the code</a>
+          </div>
+        </article>
+
+        <article class="case t-infra">
+          <p class="tagline">Mohawk College · Network Systems · 2021</p>
+          <h3>Building an email server</h3>
+          <p>A self-contained mail system in virtual machines: a Postfix and Dovecot mail server, BIND DNS with SPF and DMARC, TLS from a lab certificate authority, a firewall and brute-force protection, and a Thunderbird client that sets itself up.</p>
+          <p class="trail">Vagrant VM → DNS → SMTP/IMAP → Thunderbird</p>
+          <div class="tags"><span class="tag">Postfix</span><span class="tag">Dovecot</span><span class="tag">BIND9</span><span class="tag">TLS</span><span class="tag">VirtualBox</span><span class="tag">Bash</span></div>
+          <div class="actions">
+            <a class="btn sm" href="https://github.com/arththakkar186/email-server-lab" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              View the code</a>
+          </div>
+        </article>
+
+        <article class="case t-id">
+          <p class="tagline">Reference build · SOX ITGC</p>
+          <h3>SOX access evidence, reviewed with Claude</h3>
+          <p>Tests every access grant, leaver and emergency-access event against its ticket. Rules decide the structured checks. Claude reads only the ticket notes, and code then checks its quotes and approvers. A person signs off every result.</p>
+          <p class="trail">Rules → Claude → verify → human sign-off</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Claude API</span><span class="tag">ServiceNow API</span><span class="tag">SOX ITGC</span></div>
+          <div class="actions">
+            <a class="btn sm" href="https://github.com/arththakkar186/sox-itgc-evidence-review" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              View the code</a>
+          </div>
+        </article>
+
+        <article class="case t-auto">
+          <p class="tagline">Reference build · Knowledge management</p>
+          <h3>ServiceNow knowledge ready for AI</h3>
+          <p>A read-only export that keeps only current article versions, explains row-count gaps between ServiceNow APIs, redacts personal data with a sign-off report, and ranks articles by the tickets they solve.</p>
+          <p class="trail">Export → reconcile → redact → rank</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">ServiceNow API</span><span class="tag">PII redaction</span></div>
+          <div class="actions">
+            <a class="btn sm" href="https://github.com/arththakkar186/servicenow-kb-ai-readiness" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              View the code</a>
+          </div>
+        </article>
+
+        <article class="case t-id">
+          <p class="tagline">Reference build · Identity governance</p>
+          <h3>Privileged access as code</h3>
+          <p>Tiered just-in-time admin roles, access packages and access reviews for Entra ID, defined in JSON and checked against governance rules on every change, then deployed with Microsoft Graph PowerShell.</p>
+          <p class="trail">Request → eligible → activate → review</p>
+          <div class="tags"><span class="tag">Entra ID</span><span class="tag">PIM</span><span class="tag">Microsoft Graph</span><span class="tag">PowerShell</span><span class="tag">Pester</span></div>
+          <div class="actions">
+            <a class="btn sm" href="https://github.com/arththakkar186/entra-pim-governance" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              View the code</a>
+          </div>
+        </article>
+
+        <article class="case t-infra">
+          <p class="tagline">Reference build · Endpoint management</p>
+          <h3>Corporate iPhone and iPad baseline</h3>
+          <p>Zero-touch enrollment through Apple Business Manager, compliance and app protection policies checked against a written security standard, sign-in rules, a ring-based rollout and a monthly fleet report.</p>
+          <p class="trail">ABM → enroll → comply → report</p>
+          <div class="tags"><span class="tag">Intune</span><span class="tag">Apple Business Manager</span><span class="tag">Conditional Access</span><span class="tag">PowerShell</span><span class="tag">Python</span></div>
+          <div class="actions">
+            <a class="btn sm" href="https://github.com/arththakkar186/intune-ios-fleet-baseline" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              View the code</a>
+          </div>
+        </article>
+
+        <article class="case wide t-infra">
+          <div class="stack">
+            <p class="tagline">Reference build · Site infrastructure</p>
+            <h3>Site operations toolkit</h3>
+            <p>Three recurring jobs turned into tools that leave evidence: proving backups restore intact, measuring Windows patch compliance against deadlines, and onboarding network switches with validation before and checks after.</p>
+            <p class="trail">Each tool writes a pass/fail record</p>
+          </div>
+          <div class="stack">
+            <ol class="pipe three" aria-label="Three tools in the toolkit">
+              <li><span>01</span><b>Backups</b><small>Test restores checked by SHA-256, RPO and RTO</small></li>
+              <li><span>02</span><b>Patching</b><small>Windows build compliance with tier deadlines</small></li>
+              <li><span>03</span><b>Switches</b><small>Validated onboarding and post-checks</small></li>
+            </ol>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Cisco IOS XE</span><span class="tag">Backup and DR</span></div>
+            <div class="actions">
+              <a class="btn sm" href="https://github.com/arththakkar186/site-infra-ops-toolkit" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              View the code</a>
             </div>
           </div>
         </article>
