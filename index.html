@@ -59,9 +59,9 @@
   --trk-infra:#1E8A57;
   --trk-people:#C99A1E;
   --dom-1:#1C5BB8;
-  --dom-2:#0E7A86;
+  --dom-2:#0A6670;
   --dom-3:#6A4BC4;
-  --dom-4:#1E8A57;
+  --dom-4:#15703F;
   --heat-1:#1DB57B;
   --heat-2:#9AD64B;
   --heat-3:#F3D53F;
@@ -604,7 +604,8 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
   .ledger > div + div{border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:359px){
-  .brand-name{display:none}
+  /* hidden visually on very small screens, but still read out as the link's name */
+  .brand-name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -616,7 +617,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
   :root:not(#print){--paper:#FFFFFF;--surface:#FFFFFF;--ink:#0D1726;--ink-2:#4B5869;--ink-3:#66738A;--line:#D3DAE3;--line-2:#E6EAF0;--grid:transparent;
     --accent:#C24E14;--accent-text:#A9420F;--accent-ink:#FFFFFF;--accent-soft:#F8E4D8;--ok:#126B41;--ok-soft:#D9F0E4;--info:#1C5BB8;--info-soft:#DDE8F8;
     --map-bg:#FAFBFC;--tag-bg:rgba(255,255,255,.93);--trk-id:#1C5BB8;--trk-auto:#C24E14;--trk-infra:#1E8A57;--trk-people:#C99A1E;
-    --dom-1:#1C5BB8;--dom-2:#0E7A86;--dom-3:#6A4BC4;--dom-4:#1E8A57;color-scheme:light}
+    --dom-1:#1C5BB8;--dom-2:#0A6670;--dom-3:#6A4BC4;--dom-4:#15703F;color-scheme:light}
   .site-head,.skip,.toast,.theme-btn,.caret,.linkbtn,.probe,.console-hint,.hero::before,.console-wrap::before{display:none!important}
   .name{animation:none!important}
   .section{padding-top:32px}
@@ -638,7 +639,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Arth Thakkar, back to top"><b class="mono-mark" aria-hidden="true">AT</b><span class="brand-name">Arth Thakkar</span></a>
+    <a class="brand" href="#top"><b class="mono-mark" aria-hidden="true">AT</b><span class="brand-name">Arth Thakkar</span><span class="vh">, back to top</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#security">Security</a>
       <a href="#work">Work</a>
@@ -1230,7 +1231,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
       </div>
       <figure class="pathmap">
         <p class="scroll-hint">Swipe sideways to follow the whole path.</p>
-        <div class="pathscroll">
+        <div class="pathscroll" tabindex="0" role="region" aria-label="Career path map, scrolls sideways on small screens">
           <svg class="cmap" id="cmap" viewBox="0 88 1120 268" role="img" aria-labelledby="cmap-t cmap-d">
           <title id="cmap-t">Career path toward Information Systems and Security Engineering</title>
           <desc id="cmap-d">Five roles from 2021 to 2025, each adding skills in identity and security; automation, AI and data; networks and infrastructure; and people, UC and travel. All four tracks continue to the next stop, an Information Systems or Security Engineer role.</desc>
@@ -1331,17 +1332,17 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
             <h3>Senior Systems Specialist (Infrastructure Site Lead)</h3>
             <p class="step"><span>Step up</span>Owning a whole site and SOX audits, and getting ServiceNow data ready for AI.</p>
             <ul>
-              <li>Run all site infrastructure for the Toronto office with no local NetOps team: install switches and connect them to the core fabric, maintain wireless access points, patch and monitor Windows servers, and run test restores to prove backups can be recovered.</li>
+              <li>With no local NetOps team, took ownership of all Toronto site infrastructure: install switches and connect them to the core fabric, maintain wireless access points, patch and monitor Windows servers, and run test restores that prove backups can be recovered.</li>
               <li>Co-own monthly SOX ITGC access audits covering 10,000+ accounts across hybrid Active Directory and Entra ID, collecting evidence and removing excess access to enforce least privilege, with zero missed cycles since joining.</li>
-              <li>Built a Claude-assisted review of SOX evidence from ServiceNow RITM and incident exports to cut manual evidence checks. In a side-by-side pilot it matched the manual review 100%, and the next version will pull records directly from ServiceNow.</li>
-              <li>Prepared ServiceNow data for one trusted SharePoint knowledge library for AI assistants and employees, aimed at reducing repeat questions across 100,000+ incidents and requests a year. Exported 478 article records read-only through Claude Code and an MCP server, then removed 35 expired or superseded versions, leaving 443 current articles.</li>
-              <li>Traced a 6-record gap between the ServiceNow Aggregate and Table APIs (834 vs 828 links) to row-level access controls after ruling out duplicates, filters and deletions, then rebuilt every figure from checksummed raw exports so each number could be verified.</li>
-              <li>Set the privacy rules for sending articles to an AI tool: 5 fields per record, with emails, phone numbers, IP addresses, internal links and personal names removed. The pass made 1,028 redactions across 443 articles, with a review report for sign-off.</li>
-              <li>Ranked all 443 articles by linked tickets across 4,669 category, CI and catalog groups. Found that local admin rights requests made up about two-thirds of all service requests (34,000+ a year), the biggest self-service opportunity, and that only 15 of 828 ticket-to-article links were created in the last year.</li>
-              <li>Develop AI-assisted automation with Claude Code, PowerShell and ServiceNow workflows, version-controlled in GitHub and run in approval mode with human sign-off on every change.</li>
-              <li>Join weekly architecture sessions with the IT automation lead on MCP and REST integrations through Workato, Entra app registrations (delegated vs app-only access with certificates) and security reviews.</li>
-              <li>Lead root cause analysis with Oracle IT and HR on failed business-critical workflow automations, and coordinate the fixes.</li>
-              <li>Serve as the primary IT contact for the Canadian office and its senior leadership, supporting town halls in Teams Rooms and Zoom Rooms, and run the Evergreen hardware refresh with 5 vendors (Dell, Apple, Lenovo, SHI, CDW).</li>
+              <li>Replaced repetitive manual SOX evidence checks with a Claude-assisted review of ServiceNow RITM and incident exports. It matched the manual review 100% in a side-by-side pilot, and the next version will pull records directly from ServiceNow.</li>
+              <li>To cut repeat questions across 100,000+ incidents and requests a year, prepared ServiceNow data for one trusted SharePoint knowledge library for AI assistants and employees. Exported 478 article records read-only through Claude Code and an MCP server and removed 35 expired or superseded versions, leaving 443 current articles.</li>
+              <li>Made every reported figure verifiable by tracing a 6-record gap between the ServiceNow Aggregate and Table APIs (834 vs 828 links) to row-level access controls, after ruling out duplicates, filters and deletions, then rebuilding each number from checksummed raw exports.</li>
+              <li>Kept personal data away from AI tools by setting privacy rules that send only 5 fields per record and remove emails, phone numbers, IP addresses, internal links and personal names, producing 1,028 redactions across 443 articles with a review report for sign-off.</li>
+              <li>Found the biggest self-service opportunity by ranking all 443 articles by linked tickets across 4,669 category, CI and catalog groups: local admin rights requests made up about two-thirds of all service requests (34,000+ a year), and only 15 of 828 ticket-to-article links were created in the last year.</li>
+              <li>Develop AI-assisted automation with Claude Code, PowerShell and ServiceNow workflows, version-controlled in GitHub and run in approval mode, so a person signs off on every change before it touches a live system.</li>
+              <li>Review MCP and REST integrations through Workato, and Entra app registrations (delegated vs app-only access with certificates), in weekly architecture and security sessions with the IT automation lead.</li>
+              <li>Lead root cause analysis with Oracle IT and HR when business-critical workflow automations fail, and coordinate the fixes.</li>
+              <li>Serve as the primary IT contact for the Canadian office and its senior leadership, supporting town halls in Teams Rooms and Zoom Rooms, and run the Evergreen hardware refresh across 5 vendors (Dell, Apple, Lenovo, SHI, CDW).</li>
             </ul>
             <div class="tags"><span class="tag">Entra ID</span><span class="tag">Hybrid AD</span><span class="tag">SOX ITGC</span><span class="tag">ServiceNow APIs</span><span class="tag">PII redaction</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Workato</span><span class="tag">PowerShell</span><span class="tag">GitHub</span></div>
           </div>
@@ -1357,10 +1358,10 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
             <h3>Regional Technology Specialist (IT Operations Site Lead)</h3>
             <p class="step"><span>Step up</span>An executive-facing site lead role, with identity governance in Entra and Teams Rooms alongside UC engineering.</p>
             <ul>
-              <li>Replaced standing admin access for Entra ID and Azure roles with just-in-time PIM activation requiring approval, MFA, justification and a time limit, removing always-on admin accounts and giving auditors a record of who used admin rights and why.</li>
-              <li>Built Entra ID Governance access packages and recurring access reviews for privileged roles, groups and guest users, giving people one standard way to request access and automatically removing it once it is no longer needed.</li>
-              <li>Designed and enforced Intune compliance, configuration and app protection policies for the corporate iOS fleet, from Apple Business Manager enrolment to retirement.</li>
-              <li>Ran an Ekahau wireless site survey for a new office and produced heat maps the network team used to plan Wi-Fi coverage.</li>
+              <li>Eliminated always-on admin accounts by replacing standing Entra ID and Azure admin access with just-in-time PIM activation requiring approval, MFA, justification and a time limit, giving auditors a record of who used admin rights and why.</li>
+              <li>Gave people one standard way to request access by building Entra ID Governance access packages and recurring access reviews for privileged roles, groups and guest users, with access removed automatically once it is no longer needed.</li>
+              <li>Secured the corporate iOS fleet from Apple Business Manager enrolment to retirement by designing and enforcing Intune compliance, configuration and app protection policies.</li>
+              <li>Planned Wi-Fi coverage for a new office by running an Ekahau wireless site survey and producing the heat maps the network team used for the design.</li>
               <li>Served as the primary technology contact for C-suite and global executives at the Toronto head office, and the sole liaison to global IT infrastructure teams for a 20,000-employee organization.</li>
               <li>Hosted executive town halls at the Toronto head office and on-site in Florenceville-Bristol, NB, running the Teams Rooms setup with the UC engineering team, and was recognized by senior executives for the delivery.</li>
             </ul>
@@ -1379,9 +1380,9 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
             <p class="step"><span>Step up</span>My first site lead role, and my first real network work alongside NetOps.</p>
             <ul>
               <li>Owned the identity lifecycle for 5,000+ identities in a hybrid environment of 20,000+ users.</li>
-              <li>Cut provisioning errors by 40% by standardizing joiner-mover-leaver processes with account and group templates, later used for new sites.</li>
+              <li>Cut provisioning errors by 40% by standardizing joiner-mover-leaver processes with account and group templates, which were later reused for new sites.</li>
               <li>Resolved 1,000+ incidents a month across identity, endpoint, hardware and network platforms with 100% SLA compliance in ServiceNow, and improved global triage efficiency by 25% by finding and fixing the root causes of repeat issues.</li>
-              <li>Secured Windows and macOS endpoints with SCCM and Jamf Pro, led ServiceNow CMDB inventory audits to keep asset records accurate, and partnered with NetOps on switches and access points in the Juniper Mist portal.</li>
+              <li>Secured Windows and macOS endpoints with SCCM and Jamf Pro, kept asset records accurate by leading ServiceNow CMDB inventory audits, and partnered with NetOps on switches and access points in the Juniper Mist portal.</li>
               <li>Travelled to Bentonville, AR, to host town halls, managing the technical delivery and earning praise from senior leadership.</li>
             </ul>
             <div class="tags"><span class="tag">Identity lifecycle</span><span class="tag">Active Directory</span><span class="tag">ServiceNow</span><span class="tag">CMDB</span><span class="tag">Juniper Mist</span><span class="tag">SCCM</span><span class="tag">Jamf Pro</span></div>
@@ -1399,9 +1400,9 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
             <p class="step"><span>Step up</span>Automation at scale, with hundreds of new hires coming through every week.</p>
             <ul>
               <li>Managed joiner-mover-leaver for a 10,000-user practice, coordinating hardware, software and badge access with Facilities and removing access promptly when people left.</li>
-              <li>Automated password setup for hundreds of new hires each week with PowerShell, replacing manual account setup, and handed out credentials in weekly Zoom onboarding sessions.</li>
-              <li>Automated common Tier 2 and Tier 3 access fixes with PowerShell and rebuilt the knowledge base and escalation procedures, so recurring issues were solved the same way every time. Trained staff on applications and security practices.</li>
-              <li>Supported partners and senior leaders on devices, Microsoft 365 and Teams Rooms, earning a 95% customer satisfaction score.</li>
+              <li>Replaced manual first-day account setup for hundreds of new hires each week by automating password setup with PowerShell, and handed out credentials in weekly Zoom onboarding sessions.</li>
+              <li>Made recurring issues get solved the same way every time by automating common Tier 2 and Tier 3 access fixes with PowerShell and rebuilding the knowledge base and escalation procedures. Trained staff on applications and security practices.</li>
+              <li>Earned a 95% customer satisfaction score supporting partners and senior leaders on devices, Microsoft 365 and Teams Rooms.</li>
             </ul>
             <div class="tags"><span class="tag">Joiner-mover-leaver</span><span class="tag">PowerShell</span><span class="tag">Microsoft 365</span><span class="tag">Teams Rooms</span><span class="tag">Knowledge base</span></div>
           </div>
@@ -1418,7 +1419,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
             <p class="step"><span>Start</span>Identity and Microsoft 365 across 10+ client tenants, after finishing at Mohawk College.</p>
             <ul>
               <li>Cut access-related incidents by 35% by redesigning roles and security groups across Microsoft 365 and Azure tenants for 10+ clients, including the City of Hamilton, City of Burlington and ZipRecruiter, while keeping 99.9% uptime.</li>
-              <li>Designed and managed client backup and recovery with Barracuda, Veeam and Microsoft cloud backup, and ran quarterly backup audits and cloud-to-cloud restores to prove data could be recovered.</li>
+              <li>Proved client data could be recovered by designing and managing backup and recovery with Barracuda, Veeam and Microsoft cloud backup, backed by quarterly backup audits and cloud-to-cloud restores.</li>
               <li>Deployed Microsoft Defender and EDR baselines that helped public-sector clients meet government audit requirements.</li>
             </ul>
             <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Azure</span><span class="tag">RBAC</span><span class="tag">Defender</span><span class="tag">Veeam</span><span class="tag">Barracuda</span></div>
@@ -1994,7 +1995,12 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
         var parts = args.split("|")[0].trim().split(/\s+/).filter(Boolean), host = "", port = "443";
         for (var i = 0; i < parts.length; i++) {
           var a = parts[i], low = a.toLowerCase();
-          if ((low === "-port" || low === "-p") && /^\d{1,5}$/.test(parts[i + 1] || "")) { port = parts[++i]; continue; }
+          if ((low === "-port" || low === "-p") && /^\d+$/.test(parts[i + 1] || "")) {
+            var n = parseInt(parts[++i], 10);
+            if (n < 1 || n > 65535) return [["Test-NetConnection: Cannot validate argument on parameter 'Port'. The argument " + n + " is not between 1 and 65535.", "er"]];
+            port = String(n);
+            continue;
+          }
           if (low === "-computername" || low === "-cn") { if (parts[i + 1]) host = parts[++i]; continue; }
           if (a.charAt(0) === "-") continue;
           if (!host && !/^\d+$/.test(a)) host = a;
@@ -2024,6 +2030,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
     function run(line){
       var trimmed = line.trim();
       if (!trimmed) return [];
+      if (trimmed.charAt(0) === "|") return [["An empty pipe element is not allowed.", "er"]];
       var first = trimmed.split(/[\s|]+/)[0];
       var key = first.toLowerCase();
       if (key === "clear-host" || key === "cls" || key === "clear") { psLog.textContent = ""; return []; }
@@ -2283,7 +2290,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
       b.style.left = (a.x / W * 100) + "%";
       b.style.top = (a.y / H * 100) + "%";
       b.setAttribute("aria-pressed", "false");
-      b.setAttribute("aria-label", a.next ? "Empty room: your organization" : a.name + ", " + a.when);
+      b.setAttribute("aria-label", a.next ? a.short + ": an empty room for your organization" : a.name + ", " + a.when);
       b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="tag-ap" aria-hidden="true">' + esc(a.short) + "</span>";
       b.addEventListener("click", function(){ select(selected === a.id ? null : a.id); });
       a.btn = b;
