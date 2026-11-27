@@ -12,7 +12,12 @@
 <meta property="og:url" content="https://arththakkar186.github.io/">
 <meta property="og:title" content="Arth Thakkar · Information Systems and Security Engineering">
 <meta property="og:description" content="5+ years running, securing and automating IT for organizations of 10,000 to 20,000+ users at Extreme Networks, McCain Foods, Walmart Global Tech, Deloitte and an MSP. Identity, endpoint and data security, with AI-assisted automation. Heading for Information Systems or Security Engineering.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://arththakkar186.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arth Thakkar, Information Systems and Security Engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arththakkar186.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230D1726'/%3E%3Ctext%20x='32'%20y='42'%20font-family='Arial,Helvetica,sans-serif'%20font-size='28'%20font-weight='700'%20fill='%23F1F3F6'%20text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
 <script>
 (function(){try{var t=localStorage.getItem("at-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
@@ -311,6 +316,9 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
 .pipe li b{font:700 16px/1.1 var(--display);font-stretch:110%}
 .pipe li small{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
 .pipe.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* project cards: the code button sits on the bottom edge, so buttons line up across a row */
+#projects .case:not(.wide){display:flex;flex-direction:column}
+#projects .case:not(.wide) > .actions{margin-top:auto}
 .pipe li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-8px;width:6px;height:6px;border-top:1.5px solid var(--ink-2);border-right:1.5px solid var(--ink-2);transform:translateY(-50%) rotate(45deg)}
 .travel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
 .travel svg{display:block;width:100%;height:auto}
@@ -567,6 +575,7 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
   .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pipe li:not(:last-child)::after{display:none}
   .pipe.three{grid-template-columns:minmax(0,1fr)}
+  .trail,.case .trail{white-space:normal;overflow-wrap:anywhere}
   .domains{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
@@ -1127,8 +1136,8 @@ h3{font:700 clamp(20px,2vw,24px)/1.15 var(--display);font-stretch:108%;letter-sp
             <div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Cisco IOS XE</span><span class="tag">Backup and DR</span></div>
             <div class="actions">
               <a class="btn sm" href="https://github.com/arththakkar186/site-infra-ops-toolkit" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
-              View the code</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+                View the code</a>
             </div>
           </div>
         </article>
